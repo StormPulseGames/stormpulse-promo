@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "intervalHours": 24,
-  "priceMaxAgeHours": 24,
+  "onLaunch": true,
+  "onMainMenu": true,
   "market": "US",
   "moreGames": "https://www.amazon.com/s?i=mobile-apps&rh=p_4%3AStormPulse%2BGames&search-type=ss",
   "games": [
