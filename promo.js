@@ -38,7 +38,6 @@
 
   function open(url) {
     if (!safeURL(url)) return;
-
     if (opts.openStore) {
       opts.openStore(url);
     } else {
@@ -58,7 +57,6 @@
       const timer = setTimeout(() => controller.abort(), 2500);
 
       let config;
-
       try {
         const r = await fetch(
           BASE + 'games.json',
@@ -89,11 +87,23 @@
         }
       }
 
+      // Filter eligible games.
       const games = config.games.filter(g =>
         g.id !== opts.gameId &&
         (!g.horror || opts.allowHorror === true) &&
         safeURL(g.url)
-      ).slice(0, 3);
+      );
+
+      // Randomize eligible games when more than 3 are available.
+      if (games.length > 3) {
+        for (let i = games.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [games[i], games[j]] = [games[j], games[i]];
+        }
+      }
+
+      // Keep the approved 3-card layout.
+      games.splice(3);
 
       if (!games.length) return false;
 
