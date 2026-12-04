@@ -29,6 +29,14 @@
       "banner": "assets/toy-banner.webp",
       "url": "https://www.amazon.com/dp/B0HJHTLVYJ",
       "horror": true
+    },
+    {
+      "id": "supermarket",
+      "title": "Supermarket Cashier Rush",
+      "price": "$4.99",
+      "image": "assets/supermarket.webp",
+      "banner": "assets/supermarket-banner.webp",
+      "url": "https://www.amazon.com/dp/B0HS3FMT91"
     }
   ]
 }
